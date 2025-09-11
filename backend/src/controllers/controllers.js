@@ -1,22 +1,15 @@
-import express from "express"
-
-const router= express.Router();
-
-router.get("/", (req,res) =>{
+export function getAllLogs(req,res) {
     res.status(200).send("You successfully fetched the logs")
+}
 
-});
-
-router.post("/",(req,res)=>{
+export function createLog(req,res){
     res.status(201).json({message:"Log created successfully"});
-});
+}
 
-router.put("/:id",(req,res)=>{
+export function updateLog(req,res){
     res.status(200).json({message:"Log updated successfully"});
-});
+}
 
-router.delete("/:id",(req,res)=>{
+export function deleteLog(req,res){
     res.status(200).json({message:"Log deleted successfully"});
-});
-
-export default router;
+}
