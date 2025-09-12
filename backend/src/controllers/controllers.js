@@ -10,8 +10,16 @@ export async function getAllLogs(req,res) {
     }
 }
 
-export function createLog(req,res){
-    res.status(201).json({message:"Log created successfully"});
+export async function createLog(req,res){
+    try {
+        const {title,content}=req.body;
+        const newLog = new Log({title,content});
+        await newLog.save();
+        res.status(201).json({message:"Log created successfully"})
+    } catch (error) {
+      console.error("Error in createLog",error)
+      res.status(500).json({message:error.message})      
+    }
 }
 
 export function updateLog(req,res){
