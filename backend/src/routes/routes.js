@@ -1,8 +1,9 @@
 import express from "express"
-
+import { getAllLogs, createLog, updateLog, deleteLog } 
+  from "../controllers/controllers.js";
 const router= express.Router();
 
-router.get("/", getAllLogs);
+router.get("/",getAllLogs);
 
 router.post("/",createLog);
 
