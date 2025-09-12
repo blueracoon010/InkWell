@@ -40,6 +40,14 @@ export async function updateLog(req,res){
     }
 }
 
-export function deleteLog(req,res){
-    res.status(200).json({message:"Log deleted successfully"});
+export async function deleteLog(req,res){
+    try {
+        const deletedLog= await Log.findByIdAndDelete(req.params.id)
+        if(!deletedLog) return res.status(404).json({messgae:"Log not found"});
+        res.json({message:"Log deleted successfully!"})
+    } catch (error) {
+       console.error("Error in deleteLog",error)
+       res.status(500).json({message:error.message})
+        
+    }
 }
