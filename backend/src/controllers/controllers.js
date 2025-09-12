@@ -2,13 +2,25 @@ import Log from "../models/Log.js"
 
 export async function getAllLogs(req,res) {
     try{
-        const logs = await Log.find()
+        const logs = await Log.find().sort({createAt:-1});
         res.status(200).json(logs)
     } catch(error){
       console.error("Error in GetAllLogs",error)
       res.status(500).json({message:"Internal server error"})
     }
 }
+
+export async function getLogById(req,res) {
+    try{
+        const log = await Log.findById(req.params.id);
+        if(!log) return res.statsu(404).json({message:"Log not found!"});
+        res.json(log);
+    } catch(error){
+      console.error("Error in GetAllLogs",error)
+      res.status(500).json({message:"Internal server error"})
+    }
+}
+  
 
 export async function createLog(req,res){
     try {
