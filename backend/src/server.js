@@ -7,6 +7,7 @@ dotenv.config();
 
 const app=express();
 
+app.use(express.json());//middleware
 app.use("/api/logs", routes);
 
 connectDB();

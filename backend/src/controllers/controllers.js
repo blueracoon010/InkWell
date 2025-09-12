@@ -22,8 +22,22 @@ export async function createLog(req,res){
     }
 }
 
-export function updateLog(req,res){
-    res.status(200).json({message:"Log updated successfully"});
+export async function updateLog(req,res){
+    try {
+        const { title,content}=req.body;
+        const updatedLog = await Log.findByIdAndUpdate(
+            req.params.id,
+            { title,content },
+            {
+             new:true,
+            }
+        );
+        if(!updatedLog )return res.status(404).json({message:"Log not found"})
+        res.status(200).json({message:"Log updated successfully "});
+    } catch (error) {
+        console.error("Error in createLog",error)
+       res.status(500).json({message:error.message})
+    }
 }
 
 export function deleteLog(req,res){

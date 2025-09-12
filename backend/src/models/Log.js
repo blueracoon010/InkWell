@@ -2,8 +2,8 @@ import mongoose from"mongoose";
 
 const logSchema =new mongoose.Schema({
     title:{
-    type:String,
-    required:true
+        type:String,
+        require:true
     },
     content:{
         type:String,
